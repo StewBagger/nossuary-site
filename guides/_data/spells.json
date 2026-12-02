@@ -1,16 +1,16 @@
 {
  "build": "1.60.1.71139",
  "product": "wowf",
- "generated": "2026-12-01T08:26:44+00:00",
+ "generated": "2026-12-02T08:26:43+00:00",
  "stamp": "379b095dc288",
  "inputs": "b8c3891bc336",
  "overlay": {
   "state": "applied",
   "cache_build": 71139,
-  "pushes": 6332,
-  "records": 127308,
-  "created": "2026-12-01T01:37:19.582Z",
-  "digest": "314f99ef5dd571bb",
+  "pushes": 6327,
+  "records": 143341,
+  "created": "2026-12-02T02:27:37.235Z",
+  "digest": "021c30b73e8b45bf",
   "entries": [
    "Eclipse",
    "Improved Moonfire",
@@ -58,23 +58,23 @@
     "removed": 3
    },
    "Spell": {
-    "records": 1518,
+    "records": 1549,
     "changed": 8,
     "added": 12
    },
    "SpellAuraOptions": {
-    "records": 182,
+    "records": 217,
     "changed": 2,
     "added": 2,
-    "removed": 5
+    "removed": 40
    },
    "SpellDuration": {
     "records": 3,
     "added": 1
    },
    "SpellEffect": {
-    "records": 1268,
-    "changed": 18,
+    "records": 1349,
+    "changed": 99,
     "added": 23
    },
    "SpellLevels": {
@@ -83,17 +83,17 @@
     "added": 3
    },
    "SpellMisc": {
-    "records": 2143,
-    "changed": 25,
+    "records": 2147,
+    "changed": 31,
     "added": 12
    },
    "SpellName": {
-    "records": 1518,
+    "records": 1549,
     "changed": 2,
     "added": 12
    },
    "SpellTargetRestrictions": {
-    "records": 207,
+    "records": 243,
     "removed": 2
    },
    "TraitDefinition": {
