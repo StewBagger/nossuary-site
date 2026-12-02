@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Connect the Nossuary Addons app (Web-Development DR-0016). The Windows app opens this page with
+       ?port=&state=&device= and waits on http://127.0.0.1:<port>/callback. js/addons/page-connect.js
+       signs the member in with the FORUM'S Discord session (coming back here through forums/auth/),
+       asks before connecting, then follows the Worker's redirect only if it is that exact loopback
+       callback (js/addons/api.js checkRedirect). Everything is written with textContent.
+       connect-src names the forum API (sign-in, who is signed in) and the addons API, and nothing
+       else; tests/addons.test.mjs checks both against config.js. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://nossuary-forum.stewbagger.workers.dev https://nossuary-addons.stewbagger.workers.dev; img-src 'self' data:; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- The address carries the app's one-time state: never sent on as a Referer. -->
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0b0d0c">
+  <title>Connect the app · Null Ossuary</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <!-- ?v= is the addons build stamp: the same value in every addons page and every import in
+       js/addons/*.js, and equal to the forum bundle's because these pages import js/forum modules
+       (tests/addons.test.mjs fails if they disagree). -->
+  <link rel="stylesheet" href="/css/style.css?v=20261202-1">
+  <script src="/js/config.js?v=20261202-1" defer></script>
+  <script type="module" src="/js/addons/page-connect.js?v=20261202-1"></script>
+</head>
+<body class="signin signin-pending">
+  <main class="card signin-panel" aria-live="polite">
+    <img class="signin-emblem" src="/assets/emblem-256.webp" alt="" width="96" height="96">
+    <p class="eyebrow" id="connect-eyebrow">Nossuary Addons</p>
+    <h1 id="connect-title">Connecting the app…</h1>
+    <p class="status status-online signin-spinner"><span class="dot" aria-hidden="true"></span><span>Checking your sign-in</span></p>
+    <p class="muted" id="connect-line">One moment.</p>
+    <noscript>
+      <p class="signin-noscript">This page needs JavaScript to connect the app. Turn it on, then press
+        Sign in again in the Nossuary Addons app.</p>
+    </noscript>
+    <p class="signin-actions addons-connect-actions" id="connect-actions"></p>
+    <p class="signin-foot"><a href="/addons/">Null Ossuary · My addons</a></p>
+  </main>
+</body>
+</html>

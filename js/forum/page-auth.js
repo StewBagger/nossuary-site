@@ -1,9 +1,9 @@
 // forums/auth/ — Discord returns here with ?code&state. The query is read and stripped from the
 // address bar before anything else runs; the code is traded only when the state is the one this tab
 // stored on the sign-in click (auth.js, TAB BINDING), and then the browser goes back to where it was.
-import { createApi, describeError } from "./api.js?v=20261109-1";
-import { completeSignIn } from "./auth.js?v=20261109-1";
-import { config } from "./boot.js?v=20261109-1";
+import { createApi, describeError } from "./api.js?v=20261202-1";
+import { completeSignIn } from "./auth.js?v=20261202-1";
+import { config } from "./boot.js?v=20261202-1";
 
 const query = new URLSearchParams(location.search);
 if (location.search || location.hash) history.replaceState(null, "", location.pathname);
@@ -40,7 +40,7 @@ const result = session
 const back = $("signin-retry");
 back.href = result.returnTo;
 if (result.ok) {
-  show("ok", "Sign in with Discord", `Signed in${result.user?.name ? ` as ${result.user.name}` : ""}`, "Taking you back to the forum…");
+  show("ok", "Sign in with Discord", `Signed in${result.user?.name ? ` as ${result.user.name}` : ""}`, result.returnTo.startsWith("/addons/") ? "Taking you back to the addons page…" : "Taking you back to the forum…");
   location.replace(result.returnTo);
 } else {
   const [eyebrow, title, line] = result.reason === "api"

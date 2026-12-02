@@ -742,3 +742,31 @@ textarea { font-family: var(--sans); line-height: 1.55; }
 .poll-card { --poll-accent: var(--phosphor, #5bf29a); }
 .poll-bar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--poll-share); background: var(--poll-accent); }
 .poll-tally-count { flex: 0 0 6rem; text-align: right; font-variant-numeric: tabular-nums; color: var(--bone-dim, #a9a597); }
+
+/* Private addons (/addons/, /addons/connect/, /admin/addons/; Web-Development DR-0016). Reuses the
+   sign-in panel and the admin card, field and action styles; what is here is only the catalogue
+   table, the member picker, the version list and the connect page's two buttons. */
+.addons-connect-actions:not(:empty) { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.addons-connect-actions .btn { margin-top: 22px; }
+.admin-status--ok { color: #99f2a8; }
+.addons-desc { margin: 0 0 .6rem; color: var(--bone-dim, #a9a597); }
+.addons-table-wrap { overflow-x: auto; }
+.addons-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.addons-table th { text-align: left; font-weight: 500; font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; opacity: .65; padding: .35rem .6rem .35rem 0; border-bottom: 1px solid var(--line, #26302b); }
+.addons-table td { padding: .45rem .6rem .45rem 0; border-bottom: 1px solid rgba(255,255,255,.04); vertical-align: middle; }
+.addons-input-wide { max-width: 22rem; width: 100%; }
+.addons-grantees, .addons-picker-results { list-style: none; margin: 0 0 .6rem; padding: 0; }
+.addons-grantees .admin-grant { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.addons-id { font-family: ui-monospace, monospace; font-size: .76rem; opacity: .6; overflow-wrap: anywhere; }
+.addons-small { padding: .2rem .55rem; font-size: .8rem; }
+.addons-picker { margin: .4rem 0 0; }
+.addons-picker-results { margin-top: .4rem; display: flex; flex-direction: column; gap: .3rem; }
+.addons-pick { display: inline-flex; align-items: baseline; gap: .6rem; text-align: left; }
+.addons-versions { list-style: none; margin: 0; padding: 0; }
+.addons-version { margin: 0 0 .7rem; padding: 0 0 .6rem; border-bottom: 1px solid rgba(255,255,255,.04); }
+.addons-version-head { margin: 0; }
+.addons-version-name { font-family: ui-monospace, monospace; font-weight: 700; }
+.addons-changelog { margin: .4rem 0 0; }
+.addons-changelog summary { cursor: pointer; font-size: .86rem; color: var(--bone-dim, #a9a597); }
+.addons-changelog-text { margin: .3rem 0 0; font-size: .88rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.addons-app p:last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 0; }

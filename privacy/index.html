@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Privacy policy. Static text, no scripts. Every claim here is checked against the code in
        Projects/Null_Ossuary (chamberlain/storage/schema.sql, docs/PRIVACY.md, deploy/forum-worker,
-       deploy/status-worker) and this repo (js/). Change the code and this page together. -->
+       deploy/status-worker, deploy/addons-worker) and this repo (js/). Change the code and this page together. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; script-src 'none'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#0b0d0c">
   <title>Privacy · Null Ossuary</title>
@@ -42,7 +42,7 @@
         <p class="eyebrow">Privacy</p>
         <h1 id="privacy-title">What we keep</h1>
         <p class="lede">What Null Ossuary stores about you, why, for how long, and how to see it or have it
-          erased. Last updated 14 September 2026.</p>
+          erased. Last updated 2 December 2026.</p>
       </div>
     </section>
 
@@ -134,6 +134,23 @@
             kept by the forum), and a log of staff actions on posts and threads.</li>
         </ul>
 
+        <h3>Private addons &mdash; only if the owner shares one with you</h3>
+        <p><em>Why we're allowed to:</em> delivering addons the owner chose to share with you, to the PCs you
+          signed in from, and letting you or the owner stop that. (Legitimate interests.)</p>
+        <ul>
+          <li>Which addons you've been given access to, and when. Access is given by hand by the owner, one
+            person at a time.</li>
+          <li>Sign-ins from the Nossuary Addons app: the name of the device (as the app reports it, usually
+            your PC's name), when it signed in, and when it last checked for updates. The app's sign-in
+            token is stored here only as a one-way hash; the app keeps its own copy on your PC, encrypted
+            by Windows for your user account.</li>
+          <li>About each addon and version (not about you): its name, description, version number, file
+            size, checksum, changelog and when it was published.</li>
+        </ul>
+        <p>The app uses your forum sign-in to connect, and we check that you're still a member of the
+          Discord server, using what the forum last saw when you used the site. Leaving the server ends
+          your access &mdash; at the latest when the app's 90-day sign-in runs out.</p>
+
         <h3>Sign in with Steam</h3>
         <p>The link flow on nossuary.com asks Discord who you are (only your ID is used; the rest of Discord's
           answer is thrown away, and the sign-in token is used once and revoked), then sends you to Steam's own
@@ -155,7 +172,8 @@
           operator can reach it directly. Staff see the parts they need to moderate &mdash; moderation
           records and join alerts &mdash; through Discord.</p>
         <p>The forum database runs on Cloudflare. Sign-in tokens there are encrypted, and session tokens are
-          stored only as a one-way hash.</p>
+          stored only as a one-way hash. The private addons' records live in the same database, with the
+          addon files in Cloudflare storage beside it; addon app sign-ins are likewise kept only as a hash.</p>
 
         <h2>How long we keep it</h2>
         <ul>
@@ -172,6 +190,12 @@
             has gone unused for 12 months (checked daily). Sessions end after 14 days, or when you sign
             out.</li>
           <li><strong>Steam sign-in hand-off:</strong> minutes, and never more than 24 hours.</li>
+          <li><strong>Addon access:</strong> until the owner removes it, or your forum account is
+            deleted.</li>
+          <li><strong>Addon app sign-ins:</strong> 90 days, or sooner if the owner revokes that device, you
+            leave the Discord server, or your forum account is deleted.</li>
+          <li><strong>Addon versions:</strong> kept as the catalogue's history. They hold nothing about
+            you.</li>
         </ul>
 
         <h2>Who else is involved</h2>
@@ -179,8 +203,8 @@
           <li><strong>Discord</strong> &mdash; the community lives there, so Discord sees everything you do in
             it under <a href="https://discord.com/privacy" rel="noopener">its own policy</a>. The home page's
             "who's online" panel and forum avatars load directly from Discord.</li>
-          <li><strong>Cloudflare</strong> &mdash; runs the forums, the live server status, and the Steam
-            sign-in hand-off.</li>
+          <li><strong>Cloudflare</strong> &mdash; runs the forums, the live server status, the Steam
+            sign-in hand-off, and the private addons and their files.</li>
           <li><strong>GitHub</strong> &mdash; hosts the website's pages.</li>
           <li><strong>Steam</strong> &mdash; only if you use Sign in with Steam. You sign in on Steam's own
             page; we receive your Steam ID.</li>
@@ -202,7 +226,10 @@
             out, while you're signed in) &mdash; deletes your forum account, your sessions and the reports
             you filed, and revokes the forum's access to your Discord account. Your posts are emptied and
             marked deleted, and your threads and posts are shown as from "[deleted member]". The log of
-            staff moderation actions is kept. This can't be undone.</li>
+            staff moderation actions is kept. This can't be undone. It also deletes your addon access and
+            every Nossuary Addons app sign-in you made.</li>
+          <li>To disconnect one PC from the Nossuary Addons app, or to give up access to an addon, open a
+            ticket in our Discord and the owner will revoke it.</li>
           <li>Anything else &mdash; a correction, a question, an objection &mdash; open a ticket in our Discord.</li>
         </ul>
         <p>If you think we've got something wrong and we can't sort it out, you can complain to your data

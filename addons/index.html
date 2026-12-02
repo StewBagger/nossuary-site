@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- My addons (Web-Development DR-0016): the private addons the signed-in member has been given,
+       and where to get the Nossuary Addons app that installs them. js/addons/page-mine.js; every
+       value from the API is written with textContent. connect-src names the forum API (sign-in) and
+       the addons API (tests/addons.test.mjs checks both against config.js). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://nossuary-forum.stewbagger.workers.dev https://nossuary-addons.stewbagger.workers.dev; img-src 'self' data:; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <!-- Private and per-member: not indexed, and not in sitemap.xml. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b0d0c">
+  <title>My addons · Null Ossuary</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <!-- ?v= build stamp: see addons/connect/index.html. -->
+  <link rel="stylesheet" href="/css/style.css?v=20261202-1">
+  <script src="/js/config.js?v=20261202-1" defer></script>
+  <script type="module" src="/js/addons/page-mine.js?v=20261202-1"></script>
+</head>
+<body class="forum">
+  <a class="skip" href="#addons-main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <a class="brand" href="/" aria-label="Null Ossuary home">
+      <img src="/assets/emblem-256.webp" alt="" width="36" height="36">
+      <span>Null Ossuary</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="/#play">Play</a></li>
+        <li><a href="/forums/">Forums</a></li>
+        <li><a href="https://discord.gg/PtMaTp385b" target="_blank" rel="noopener">Discord</a></li>
+        <li class="nav-session" id="addons-who" aria-live="polite"></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="forum-page">
+    <section class="forum-hero" aria-labelledby="addons-title">
+      <div class="wrap">
+        <p class="eyebrow">Members</p>
+        <h1 id="addons-title">My addons</h1>
+        <p class="lede">Private World of Warcraft addons shared with you by the owner. The Nossuary Addons
+          app installs them and keeps them up to date — you never move files by hand.</p>
+      </div>
+    </section>
+
+    <div class="wrap forum-wrap">
+      <p class="forum-status admin-status" id="addons-status" role="alert" hidden></p>
+
+      <section class="admin-access addons-app" aria-labelledby="addons-app-title">
+        <h2 class="admin-access-title" id="addons-app-title">The Nossuary Addons app</h2>
+        <p>A small Windows app that sits in the tray. Sign in once with Discord and it finds your
+          <code>_forever_\Interface\AddOns</code> folder, installs what you've been given and checks for
+          updates every few hours.</p>
+        <!-- The app is served by the addons Worker (GET /v1/app/installer) to signed-in members who
+             have been given an addon; js/addons/page-mine.js fetches it with the session, checks its
+             sha256 and saves it. A plain link cannot carry the Bearer header. -->
+        <p><button type="button" class="btn btn-primary btn-sm" id="addons-app-link" disabled>Get the Nossuary Addons app</button>
+          <span class="muted small" id="addons-app-note" aria-live="polite">Sign in to download it.</span></p>
+      </section>
+
+      <section class="admin-gate" id="addons-gate" hidden>
+        <h2>Sign in</h2>
+        <p id="addons-gate-reason"></p>
+        <p id="addons-gate-actions"></p>
+      </section>
+
+      <div id="addons-main" aria-busy="true">
+        <p class="forum-loading"><span class="dot" aria-hidden="true"></span>Loading your addons…</p>
+        <noscript><p class="forum-noscript">This page needs JavaScript. Turn it on and reload.</p></noscript>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="brand">
+        <img src="/assets/emblem-256.webp" alt="" width="28" height="28" loading="lazy">
+        <span>Null Ossuary</span>
+      </span>
+      <span class="muted small">My addons · <a href="/">nossuary.com</a> · <a href="/privacy/">Privacy</a></span>
+    </div>
+  </footer>
+</body>
+</html>

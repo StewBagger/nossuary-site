@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Private addons, the owner's page (Web-Development DR-0016; js/addons/page-admin.js): the
+       catalogue and its versions, who has been granted each addon, and the Nossuary Addons app's
+       signed-in devices. Owner only — the addons Worker answers 403 to anyone else and the page draws
+       nothing until it has a successful answer. Grants are explicit rows set here, never a Discord
+       role. Publishing a version is NOT done here: that is the release script with its own token.
+       Everything the API returns is written with textContent. connect-src must name the origin of
+       addonsApiUrl in js/config.js (tests/addons.test.mjs checks it). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://nossuary-addons.stewbagger.workers.dev; img-src 'self' data:; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b0d0c">
+  <title>Addons · Null Ossuary</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <!-- ?v= is the ADDONS build stamp (see addons/connect/index.html), not the admin bundle's: this
+       page loads js/addons/*, not js/admin/*. -->
+  <link rel="stylesheet" href="/css/style.css?v=20261202-1">
+  <script src="/js/config.js?v=20261202-1" defer></script>
+  <script type="module" src="/js/addons/page-admin.js?v=20261202-1"></script>
+</head>
+<body class="forum">
+  <a class="skip" href="#admin-main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <a class="brand" href="/" aria-label="Null Ossuary home">
+      <img src="/assets/emblem-256.webp" alt="" width="36" height="36">
+      <span>Null Ossuary</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="/#play">Play</a></li>
+        <li><a href="/forums/">Forums</a></li>
+        <li><a href="/admin/">Server controls</a></li>
+        <li><a href="/admin/polls/">Polls</a></li>
+        <li><a href="https://discord.gg/PtMaTp385b" target="_blank" rel="noopener">Discord</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="forum-page">
+    <section class="forum-hero" aria-labelledby="addons-title">
+      <div class="wrap">
+        <p class="eyebrow">Owner</p>
+        <h1 id="addons-title">Addons</h1>
+        <p class="lede">Who may install each private addon, what has been published, and which PCs the
+          Nossuary Addons app is signed in on. Versions are published by the release script, not from
+          this page.</p>
+      </div>
+    </section>
+
+    <div class="wrap forum-wrap">
+      <p class="forum-status admin-status" id="admin-status" role="alert" hidden></p>
+
+      <section class="admin-gate" id="admin-gate" hidden>
+        <h2>Not available</h2>
+        <p id="admin-gate-reason"></p>
+        <p><a class="btn" href="/forums/">Go to the forums</a></p>
+      </section>
+
+      <div id="admin-main" aria-busy="true">
+        <p class="forum-loading"><span class="dot" aria-hidden="true"></span>Loading addons…</p>
+        <noscript><p class="forum-noscript">This page needs JavaScript. Turn it on and reload.</p></noscript>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="brand">
+        <img src="/assets/emblem-256.webp" alt="" width="28" height="28" loading="lazy">
+        <span>Null Ossuary</span>
+      </span>
+      <span class="muted small">Addons · <a href="/">nossuary.com</a> · Owner only.</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -154,6 +154,17 @@ window.OSSUARY = {
   // js/admin/api.js (used when a cached config.js predates this key).
   portalApiUrl: "https://nossuary-portal.stewbagger.workers.dev",
 
+  // Private addons API (addons/, addons/connect/, admin/addons/, js/addons/*): the addons Worker in
+  // Projects/Null_Ossuary/deploy/addons-worker (Web-Development DR-0016). It reads the SAME sign-in
+  // token as the forum — one Discord session, three Workers — and mints the Nossuary Addons app's
+  // token only into a redirect to the app's own loopback listener (js/addons/api.js checkRedirect).
+  // null = the addons pages say the service is unavailable. Changing it means changing connect-src
+  // in the CSP of addons/index.html, addons/connect/index.html and admin/addons/index.html too
+  // (tests/addons.test.mjs checks), and the DEFAULT_API copy in js/addons/api.js.
+  addonsApiUrl: "https://nossuary-addons.stewbagger.workers.dev",
+  // The Nossuary Addons Windows app is downloaded from the same Worker (GET /v1/app/installer,
+  // members with a grant), so it needs no setting of its own here.
+
   // Endpoint of the contact-form relay (a serverless function that forwards to a
   // private Discord channel). null = the form points people to Discord instead.
   // NEVER put a Discord webhook URL here: this file is public.

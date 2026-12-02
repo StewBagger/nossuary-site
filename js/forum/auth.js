@@ -7,15 +7,21 @@
 // victim then posted would go out under the sender's name, and vice versa.
 //
 // RETURN PATH. Where to go after signing in is also kept in sessionStorage, and is only ever honoured
-// as a same-origin path under /forums/ (never forums/auth/ itself), so the callback cannot be used
-// as an open redirect.
+// as a same-origin path under /forums/ (never forums/auth/ itself) or under /addons/ (the private
+// addons pages, Web-Development DR-0016: /addons/connect/ is where the Nossuary Addons app sends a
+// signed-out member, and it must come back there with the app's ?port=&state=&device= intact), so
+// the callback cannot be used as an open redirect.
 
 export const STATE_KEY = "nossuary.forum.oauthState";
 export const RETURN_KEY = "nossuary.forum.returnTo";
 export const DEFAULT_RETURN = "/forums/";
 export const DISCORD_ORIGIN = "https://discord.com";
 
-/** A path to send the browser to after sign-in: `value` if it is a same-origin /forums/ path, else /forums/. */
+/** Where a sign-in may return to, besides /forums/: the private addons pages (DR-0016). */
+export const RETURN_PREFIXES = Object.freeze(["/forums/", "/addons/"]);
+
+/** A path to send the browser to after sign-in: `value` if it is a same-origin path under one of
+ *  RETURN_PREFIXES (never the callback), else /forums/. */
 export function safeReturnPath(value, origin) {
   if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || value.length > 600) return DEFAULT_RETURN;
   if (/[\\\u0000-\u001f\u007f]/.test(value)) return DEFAULT_RETURN;
@@ -26,7 +32,7 @@ export function safeReturnPath(value, origin) {
     return DEFAULT_RETURN;
   }
   if (url.origin !== new URL(origin).origin) return DEFAULT_RETURN;
-  if (!url.pathname.startsWith("/forums/") || url.pathname.startsWith("/forums/auth")) return DEFAULT_RETURN;
+  if (!RETURN_PREFIXES.some((p) => url.pathname.startsWith(p)) || url.pathname.startsWith("/forums/auth")) return DEFAULT_RETURN;
   // Re-serialised from the parsed URL, so what is used is what was checked.
   return `${url.pathname}${url.search}${url.hash}`;
 }

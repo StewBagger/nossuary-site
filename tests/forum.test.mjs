@@ -207,9 +207,13 @@ test("markdown: pathological input stays fast and bounded", () => {
 
 const ORIGIN = "https://nossuary.com";
 
-test("return path: only same-origin paths under /forums/ (and never the callback)", () => {
+test("return path: only same-origin paths under /forums/ or /addons/ (and never the callback)", () => {
   const ok = [
     ["/forums/", "/forums/"],
+    // The Nossuary Addons app's hand-off page (Web-Development DR-0016): its query is the app's and
+    // must survive the trip to Discord and back untouched.
+    ["/addons/connect/?port=49152&state=abc123&device=GAMING-PC", "/addons/connect/?port=49152&state=abc123&device=GAMING-PC"],
+    ["/addons/", "/addons/"],
     ["/forums/thread/?t=1001&page=2#p-5003", "/forums/thread/?t=1001&page=2#p-5003"],
     ["/forums/board/?b=mod-claims", "/forums/board/?b=mod-claims"],
   ];
@@ -218,7 +222,7 @@ test("return path: only same-origin paths under /forums/ (and never the callback
     null, undefined, "", 42, "forums/", "https://evil.example/forums/", "//evil.example/forums/",
     "/\\evil.example/forums/", "\\\\evil.example", "/forums\\..\\..\\x", "javascript:alert(1)", "/", "/link/done/",
     "/forums/auth/?code=x&state=y", "/forums/auth", "/forums/../link/", "/forums/%2e%2e/link/", "/forumsx/", "/forums",
-    "/forums/\nx", "/forums/\tx", `/forums/${"a".repeat(700)}`, " /forums/",
+    "/forums/\nx", "/forums/\tx", "/addons", "/addonsx/", "/addons/../admin/", "//evil.example/addons/", "/admin/addons/", `/forums/${"a".repeat(700)}`, " /forums/",
   ];
   for (const input of bad) assert.equal(safeReturnPath(input, ORIGIN), "/forums/", String(input));
 });
