@@ -1,0 +1,20 @@
+{
+	"solo": {
+		"label": "Single target",
+		"durationSec": 180,
+		"targetLevelsAbove": 2
+	},
+	"dungeon": {
+		"label": "5-man dungeon",
+		"durationSec": 90,
+		"targetLevelsAbove": 2,
+		"raidBuffs": { "powerWordFortitude": true, "markOfTheWild": true, "arcaneIntellect": true, "battleShout": 1 },
+		"individualBuffs": { "greaterBlessingOfKings": true }
+	},
+	"raid": {
+		"label": "Raid",
+		"durationSec": 180,
+		"targetLevelsAbove": 3,
+		"fromRequest": true
+	}
+}

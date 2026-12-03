@@ -2954,7 +2954,7 @@
 			"outdated": "Addon is not up to date. Addon version : '{{version}}', Latest version : '{{latest}}'"
 		},
 		"zug": {
-			"loaded": "Loaded your character from Zug Null.",
+			"loaded": "Loaded your character from Zug Null — {{scenario}}",
 			"error_invalid_link": "This Zug Null link is cut short or damaged. Copy it again from the addon."
 		},
 		"siml": {
