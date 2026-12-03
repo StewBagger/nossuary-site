@@ -2441,7 +2441,21 @@
 		"auto": {
 			"description": "Automatically using a Saved Rotation based on your current settings.",
 			"list_title": "What Auto casts, in priority order",
-			"customize": "Customize"
+			"customize": "Customize",
+			"cooldowns_title": "Cooldowns & defensives",
+			"cpm": "{{value}}/min",
+			"hints": {
+				"health_below": "below {{value}} health",
+				"targets_at_least": "{{value}}+ targets",
+				"single_target": "single target",
+				"rage_at_least": "when rage ≥ {{value}}",
+				"rage_below": "when rage below {{value}}",
+				"execute": "execute phase (target under {{value}})",
+				"keep_up_target": "keep up on target",
+				"keep_up": "keep up",
+				"stack_to": "stack to {{value}}",
+				"off_cooldown": "off cooldown"
+			}
 		},
 		"simple": {
 			"title": "Rotation"
