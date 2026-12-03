@@ -1,0 +1,106 @@
+{
+ "character": {
+  "name": "Stewgar",
+  "surname": "Nullfang",
+  "slug": "stewgar-nullfang",
+  "level": 51,
+  "class": "Warrior",
+  "race": "Orc",
+  "lastLogin": "2026-12-03T01:54:18.000Z"
+ },
+ "sim": {
+  "class": "Warrior",
+  "race": "Orc",
+  "level": 51,
+  "professions": [
+   {
+    "name": "Mining",
+    "level": 216
+   },
+   {
+    "name": "Blacksmithing",
+    "level": 185
+   },
+   {
+    "name": "Cooking",
+    "level": 300
+   },
+   {
+    "name": "Fishing",
+    "level": 300
+   },
+   {
+    "name": "First Aid",
+    "level": 1
+   }
+  ],
+  "gear": {
+   "items": [
+    {
+     "id": 275006
+    },
+    {
+     "id": 10711
+    },
+    {
+     "id": 287014
+    },
+    {
+     "id": 275005,
+     "enchant": 8490
+    },
+    {
+     "id": 10329
+    },
+    {
+     "id": 287013,
+     "enchant": 8490
+    },
+    {
+     "id": 8141,
+     "enchant": 8490
+    },
+    {
+     "id": 17746
+    },
+    {
+     "id": 287012,
+     "enchant": 8490
+    },
+    {
+     "id": 275044
+    },
+    {
+     "id": 17713
+    },
+    {
+     "id": 276743
+    },
+    {
+     "id": 19120
+    },
+    {
+     "id": 11311
+    },
+    {
+     "id": 17705
+    },
+    {
+     "id": 279831
+    },
+    {
+     "id": 274160
+    },
+    {
+     "id": 2519
+    }
+   ]
+  },
+  "spec": "Protection",
+  "page": "warrior/protection",
+  "talentDefs": {
+   "135470": 5,
+   "135505": 1
+  }
+ }
+}

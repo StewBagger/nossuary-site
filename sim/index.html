@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- /sim/: the "sim your character" form. js/sim.js sends it to /sim/<name>, which 404.html resolves. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://nossuary-status.stewbagger.workers.dev; img-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="theme-color" content="#0b0d0c">
+  <title>Sim your character · Null Ossuary</title>
+  <meta name="description" content="Load a WoW: Forever character from Zug Null into Null Sims.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <script type="module" src="/js/sim.js?v=20261203-1"></script>
+  <link rel="stylesheet" href="/css/style.css?v=20260918-2">
+</head>
+<body class="forum">
+  <a class="skip" href="#sim-main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <a class="brand" href="/" aria-label="Null Ossuary home">
+      <img src="/assets/emblem-256.webp" alt="" width="36" height="36">
+      <span>Null Ossuary</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="/#play">Play</a></li>
+        <li><a href="/#mods">Mods</a></li>
+        <li><a href="/forums/">Forums</a></li>
+        <li><a href="/#support">Support</a></li>
+        <li><a href="/#work">Workshop</a></li>
+        <li><a href="/#contact">Contact</a></li>
+        <li><a class="btn btn-sm" href="https://discord.gg/PtMaTp385b" target="_blank" rel="noopener">Join Discord</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="forum-page">
+    <section class="forum-hero" aria-labelledby="nf-title">
+      <div class="wrap">
+        <p class="eyebrow">Null Sims</p>
+        <h1 id="nf-title">Sim your character</h1>
+        <p class="lede">Load your Zug Null character from the armory, gear and talents included, into Null Sims.</p>
+      </div>
+    </section>
+
+    <div class="wrap forum-wrap" id="sim-main">
+      <div class="section-head">
+        <form id="sim-form" action="/sim/" autocomplete="off">
+          <p><label for="sim-character">Character name</label><br>
+            <input id="sim-character" name="character" required maxlength="80" placeholder="Stewgar or stewgar-nullfang">
+            <button class="btn" type="submit">Sim</button></p>
+          <p class="muted small">As of the character's last logout. A first name finds a Zug Null member; anyone else needs name-surname.</p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="brand">
+        <img src="/assets/emblem-256.webp" alt="" width="28" height="28" loading="lazy">
+        <span>Null Ossuary</span>
+      </span>
+      <span class="muted small"><a href="/">nossuary.com</a> · Project Zomboid is a trademark of The Indie Stone; not affiliated.</span>
+    </div>
+  </footer>
+</body>
+</html>
