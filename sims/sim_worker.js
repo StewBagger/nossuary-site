@@ -3416,7 +3416,7 @@ function solveHiGHSLP(lp, timeoutSeconds, mipRelGap) {
 }
 var simlNamesLoad = null;
 var loadSimlNames = () => simlNamesLoad ?? (simlNamesLoad = (async () => {
-	const response = await fetch(`siml_names.json?v=daf8dfa222f93de5`);
+	const response = await fetch(`siml_names.json?v=ce6ecbafab46589a`);
 	if (!response.ok) throw new Error(`Failed to fetch the SIML name table: HTTP ${response.status}`);
 	const error = simlNames(new Uint8Array(await response.arrayBuffer()));
 	if (error) throw new Error(`The SIML name table does not read: ${error}`);

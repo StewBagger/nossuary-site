@@ -1,0 +1,1 @@
+import{di as e}from"./specs-Dr_kan3H.chunk.js";import{nt as t}from"./spec_config-B6wMy0R3.chunk.js";import{i as n}from"./input_helpers-DZVnwcXA.chunk.js";var r=()=>n({fieldName:`armor`,label:`Inner Fire`,values:[{value:e.NoArmor,tooltip:`No Inner Fire`},{actionId:t.fromSpellId(10952),value:e.InnerFire}]});export{r as t};

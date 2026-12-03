@@ -2953,6 +2953,10 @@
 			"error_invalid_rotation": "The rotation in the pasted text is not a valid rotation.",
 			"outdated": "Addon is not up to date. Addon version : '{{version}}', Latest version : '{{latest}}'"
 		},
+		"zug": {
+			"loaded": "Loaded your character from Zug Null.",
+			"error_invalid_link": "This Zug Null link is cut short or damaged. Copy it again from the addon."
+		},
 		"siml": {
 			"title": "SIML Import",
 			"description": "Import settings from SIML, the sim's text format, as the SIML Export writes it.",
