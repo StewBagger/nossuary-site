@@ -2439,7 +2439,9 @@
 			}
 		},
 		"auto": {
-			"description": "Automatically using a Saved Rotation based on your current settings."
+			"description": "Automatically using a Saved Rotation based on your current settings.",
+			"list_title": "What Auto casts, in priority order",
+			"customize": "Customize"
 		},
 		"simple": {
 			"title": "Rotation"
